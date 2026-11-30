@@ -1,0 +1,243 @@
+/* HanziWriter 演示组件
+   田字格白底模拟纸面，在明暗主题下都保持一致 */
+
+.hz-demo {
+  --hz-line: #e5e7eb;
+  --hz-grid: #d4d4d8;
+  --hz-ink: #111827;
+  --hz-bg: #fafafa;
+  --hz-card: #ffffff;
+  --hz-text: #374151;
+  --hz-muted: #6b7280;
+  --hz-accent: #2563eb;
+  --hz-accent-fg: #ffffff;
+  --hz-danger: #dc2626;
+
+  margin: 28px 0;
+  padding: 20px;
+  border: 1px solid var(--hz-line);
+  border-radius: 14px;
+  background: var(--hz-bg);
+  color: var(--hz-text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (prefers-color-scheme: dark) {
+  .hz-demo {
+    --hz-line: #374151;
+    --hz-grid: #4b5563;
+    --hz-bg: #1b1f24;
+    --hz-card: #ffffff;      /* 纸面保持白色，像真的田字格 */
+    --hz-text: #d1d5db;
+    --hz-muted: #9ca3af;
+    --hz-accent: #3b82f6;
+  }
+}
+
+.hz-demo *,
+.hz-demo *::before,
+.hz-demo *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- 头部 ---------- */
+.hz-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.hz-current {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  height: 46px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: var(--hz-accent);
+  color: var(--hz-accent-fg);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.hz-sub {
+  color: var(--hz-muted);
+  font-size: 13px;
+}
+
+/* ---------- 选字 ---------- */
+.hz-chars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.hz-char-btn {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--hz-line);
+  border-radius: 8px;
+  background: var(--hz-bg);
+  color: var(--hz-text);
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.hz-char-btn:hover {
+  border-color: var(--hz-accent);
+  color: var(--hz-accent);
+}
+
+.hz-char-btn[aria-pressed="true"] {
+  border-color: var(--hz-accent);
+  background: var(--hz-accent);
+  color: var(--hz-accent-fg);
+}
+
+/* ---------- 两个格子 ---------- */
+.hz-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+}
+
+.hz-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 240px;
+  max-width: 100%;
+}
+
+.hz-label {
+  font-size: 13px;
+  color: var(--hz-muted);
+  letter-spacing: 0.02em;
+}
+
+/* 田字格：白纸 + 虚线十字 */
+.hz-grid {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: var(--hz-card);
+  background-image:
+    repeating-linear-gradient(90deg, var(--hz-grid) 0 6px, transparent 6px 12px),
+    repeating-linear-gradient(180deg, var(--hz-grid) 0 6px, transparent 6px 12px);
+  background-size: 100% 1px, 1px 100%;
+  background-position: 0 50%, 50% 0;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 0 1px var(--hz-line);
+  border-radius: 8px;
+  overflow: hidden;
+  touch-action: none;   /* 手写时别让页面跟着滚 */
+  cursor: crosshair;
+}
+
+.hz-grid svg {
+  display: block;
+}
+
+/* ---------- 按钮 ---------- */
+.hz-btn {
+  min-width: 88px;
+  padding: 7px 16px;
+  border: 1px solid var(--hz-line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--hz-text);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.hz-btn:hover:not(:disabled) {
+  border-color: var(--hz-accent);
+  color: var(--hz-accent);
+}
+
+.hz-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.hz-btn-primary {
+  border-color: var(--hz-accent);
+  background: var(--hz-accent);
+  color: var(--hz-accent-fg);
+}
+
+.hz-stage-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.hz-btn-primary:hover:not(:disabled) {
+  color: var(--hz-accent-fg);
+}
+
+/* ---------- 状态条 ---------- */
+.hz-status {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(37, 99, 235, 0.06);
+  color: var(--hz-muted);
+  font-size: 13px;
+  text-align: center;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hz-status.is-done {
+  background: rgba(22, 163, 74, 0.1);
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.hz-status.is-error {
+  background: rgba(220, 38, 38, 0.08);
+  color: var(--hz-danger);
+}
+
+/* ---------- 自定义字输入 ---------- */
+.hz-custom {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+.hz-custom input {
+  width: 76px;
+  padding: 7px 10px;
+  border: 1px solid var(--hz-line);
+  border-radius: 8px;
+  background: var(--hz-card);
+  color: var(--hz-ink);
+  font-size: 16px;
+  text-align: center;
+}
+
+.hz-custom input:focus {
+  outline: 2px solid var(--hz-accent);
+  outline-offset: 1px;
+}
+
+@media (max-width: 560px) {
+  .hz-demo { padding: 14px; }
+  .hz-stage { width: 100%; max-width: 260px; }
+  .hz-char-btn { width: 34px; height: 34px; font-size: 17px; }
+}

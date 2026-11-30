@@ -1,0 +1,52 @@
+{{- /* HanziWriter 手写练习组件
+     用法：{{< hanzi-demo >}} 或 {{< hanzi-demo char="汉" chars="永你我" >}} */ -}}
+{{- $css := "css/hanzi-demo.css" | relURL -}}
+{{- $lib := "js/hanzi-writer.min.js" | relURL -}}
+{{- $app := "js/hanzi-demo.js" | relURL -}}
+{{- $base := "hanzi-data/" | relURL -}}
+{{- $chars := .Get "chars" | default "永你我好学习汉字中国大小" -}}
+{{- $initial := .Get "char" | default "永" -}}
+
+<div class="hz-demo" id="hanzi-demo"
+     data-base="{{ $base }}"
+     data-common="{{ $chars }}"
+     data-initial="{{ $initial }}">
+
+  <div class="hz-head">
+    <span class="hz-current" id="hz-current">{{ $initial }}</span>
+    <span class="hz-sub">左边看笔顺怎么走，右边你自己写一遍</span>
+  </div>
+
+  <div class="hz-chars" id="hz-chars" role="group" aria-label="选择汉字"></div>
+
+  <div class="hz-stages">
+    <div class="hz-stage">
+      <span class="hz-label">笔顺演示</span>
+      <div class="hz-grid" id="hz-anim"></div>
+      <button class="hz-btn" id="hz-play" type="button">播放笔顺</button>
+    </div>
+
+    <div class="hz-stage">
+      <span class="hz-label">手写练习</span>
+      <div class="hz-grid" id="hz-quiz"></div>
+      <div class="hz-stage-actions">
+        <button class="hz-btn hz-btn-primary" id="hz-start" type="button">开始书写</button>
+        <button class="hz-btn" id="hz-reset" type="button">重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hz-status" id="hz-status">正在加载字库…</div>
+
+  <div class="hz-custom">
+    <input id="hz-custom-input" type="text" maxlength="1" placeholder="任意字" aria-label="输入任意汉字">
+    <button class="hz-btn" id="hz-custom-btn" type="button">换这个字</button>
+  </div>
+</div>
+
+{{- if not (.Page.Scratch.Get "hzAssets") -}}
+  {{- .Page.Scratch.Set "hzAssets" true -}}
+  <link rel="stylesheet" href="{{ $css }}">
+  <script src="{{ $lib }}" defer></script>
+  <script src="{{ $app }}" defer></script>
+{{- end -}}
